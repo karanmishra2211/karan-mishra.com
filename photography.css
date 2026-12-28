@@ -1,0 +1,314 @@
+/* ─────────────────────────────────────────────
+   Photography — same look as the homepage:
+   teal Fraunces name, white page, Inter details.
+───────────────────────────────────────────── */
+
+:root {
+  --bg:          #ffffff;
+  --surface:     #f2f2f2;
+  --text:        #1a1a1a;
+  --muted:       #5f6368;
+  --rule:        #ececec;
+  --rule-strong: #cfcfcf;
+  --accent:      #0b7a75;
+  --accent-hover:#075955;
+  --font-serif:  "Fraunces", Georgia, serif;
+  --font-sans:   "Inter", -apple-system, sans-serif;
+  --page:        72rem;
+  --gap:         0.875rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 0.18em; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 3rem;
+}
+
+/* ── Top bar: same name and rule as the homepage ── */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.site-name {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.site-name a,
+.site-name a:hover { color: var(--accent); text-decoration: none; }
+
+.view-toggle {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+}
+
+.view-btn {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.view-btn:hover { color: var(--text); }
+
+.view-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ── Shared tile ── */
+.grid-item,
+.scroll-item {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.grid-item img,
+.scroll-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+  transition: opacity 0.2s ease;
+}
+
+.grid-item:hover img,
+.scroll-item:hover img { opacity: 0.88; }
+
+.caption {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ── Grid: equal-height rows, full frames, left to right ── */
+.photo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.grid-row {
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-start;
+}
+
+/* width follows each photo's shape, so every photo in a row is the same height */
+.grid-item {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+}
+
+/* ── One by one: each photo large, uncropped ── */
+.photo-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.scroll-item {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.scroll-item img {
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+}
+
+.scroll-item .caption { text-align: center; }
+
+body.view-grid .photo-scroll,
+body.view-scroll .photo-grid { display: none; }
+
+/* ── Footer ── */
+.photo-footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.photo-footer a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+/* ── Lightbox ── */
+html.lb-open,
+html.lb-open body { overflow: hidden; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  padding: 3.5rem 1.5rem 1rem;
+  background: #111111;
+  color: #ffffff;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.lb-figure img {
+  display: block;
+  max-width: min(100%, 1400px);
+  max-height: calc(100vh - 10rem);
+  object-fit: contain;
+}
+
+.lb-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+/* arrows sit below the photo, never on top of it */
+.lb-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-sans);
+}
+
+.lb-counter {
+  min-width: 3.5rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lb-step,
+.lb-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lb-step:hover,
+.lb-close:hover { background: rgba(255, 255, 255, 0.18); }
+
+.lb-step:disabled { opacity: 0.3; cursor: default; }
+
+.lb-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 1.1rem;
+}
+
+/* ── Phones ── */
+@media (max-width: 700px) {
+  .page { padding: 2rem 1rem 2.5rem; }
+
+  .site-header { margin-bottom: 1.5rem; }
+
+  .site-name { font-size: 1.875rem; }
+
+  .photo-grid { gap: 1.25rem; }
+
+  :root { --gap: 0.625rem; }
+
+  .caption { font-size: 0.75rem; }
+
+  .photo-scroll { gap: 2rem; }
+
+  .lightbox { padding: 3.5rem 0.5rem 1rem; }
+
+  .lb-figure img { max-height: calc(100vh - 11rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-item img, .scroll-item img, .view-btn, .lb-step, .lb-close { transition: none; }
+}
